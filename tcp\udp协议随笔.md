@@ -30,6 +30,10 @@
 
 ![tcp](http://phoenix.goucher.edu/~kelliher/s2011/cs325/feb25img2.png)
 
+ ### TCP的三次握手和四次挥手
+
+![](http://upload-images.jianshu.io/upload_images/1641067-cfbdc82ef9f5c5c0.jpg?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+
  ## UDP : 
 
 传输协议, 用于定义网络数据传输的格式(联网游戏, 长连接) 特点: 数据报，无连接，简单，不可靠，会丢包，会乱序（丢包）
@@ -44,4 +48,27 @@
 # 三者的关系
 
 ![](http://images.cnitblog.com/blog/120296/201502/171651558309355.png)
+
 # 基于udp和tcp协议的文件传输
+
+[socket-demo](https://github.com/cerpeng/socket-demo)
+
+## UDP如何实现可靠性传输
+
+UDP它不属于连接型协议，传输层无法保证数据的可靠传输，只能通过应用层来实现。
+
+实现的方式可以参照tcp可靠性传输的方式，只是实现不在传输层，实现转移到了应用层。
+
+实现确认机制、重传机制、窗口确认机制.如果自己通过抓包和发包的方式去实现可靠性传输,可以采取以下方案：
+
+发送：包的分片、包确认、包的重发
+
+接收：包的调序、包的序号确认
+
+### 利用udp实现了可靠的数据传输开源程序
+
+[RUDP](https://rudp.codeplex.com/)
+
+[UDT](http://udt.sourceforge.net/)
+
+[OkFileTransfer](https://github.com/jinhang/OkFileTransfer)
